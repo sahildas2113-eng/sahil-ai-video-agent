@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SAHIL AI VIDEO AGENT</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#28364d;--text:#eef4ff;--muted:#a9b7ca;--accent:#7c9cff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c32,#080d17);font:16px system-ui,Arial;color:var(--text)}
+main{max-width:900px;margin:auto;padding:20px}.hero,.card{background:#131e30;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+h1{font-size:25px;margin:0 0 6px}.sub,.hint{color:var(--muted);font-size:14px}.tag{display:inline-block;background:#203457;padding:5px 10px;border-radius:20px;font-size:12px;margin:4px 4px 0 0}
+label{display:block;font-weight:650;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid #354761;background:#0b1423;color:var(--text);font:inherit}
+textarea{min-height:105px;resize:vertical}button{border:0;border-radius:11px;padding:12px 15px;background:#7696ff;color:#081226;font-weight:750;font-size:15px;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#263750;color:#eef4ff}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1321;border:1px solid #2b3c55;padding:14px;border-radius:12px;min-height:80px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap}.notice{border-left:3px solid #e8b65c;padding:10px 12px;background:#29251b;border-radius:8px;color:#f5e4bd;font-size:14px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:12px}.hero,.card{padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <h1>🎬 SAHIL AI VIDEO AGENT</h1>
+  <div class="sub">तुम्हारा Hindi + Marathi Shorts planning studio</div>
+  <span class="tag">Free-first</span><span class="tag">Mobile + Computer</span><span class="tag">Version 1.0</span>
+</section>
+
+<section class="card">
+<h2>1. वीडियो की जानकारी</h2>
+<div class="grid">
+<div><label for="topic">वीडियो का विषय</label><input id="topic" placeholder="जैसे: मराठी लावणी डांस"></div>
+<div><label for="lang">भाषा</label><select id="lang"><option>Hindi</option><option>Marathi</option><option>Hinglish</option></select></div>
+<div><label for="platform">प्लेटफॉर्म</label><select id="platform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>दोनों</option></select></div>
+<div><label for="duration">वीडियो अवधि</label><select id="duration"><option>20 seconds</option><option>30 seconds</option><option>45 seconds</option><option>60 seconds</option></select></div>
+</div>
+<label for="style">वीडियो स्टाइल / अतिरिक्त जानकारी</label>
+<textarea id="style" placeholder="जैसे: 9:16 vertical, energetic, colorful, family-friendly..."></textarea>
+<div class="actions">
+<button onclick="makePack()">पूरा वीडियो पैक बनाओ</button>
+<button class="secondary" onclick="clearAll()">साफ करो</button>
+</div>
+</section>
+
+<section class="card">
+<h2>2. तैयार कंटेंट</h2>
+<div class="hint">नीचे स्क्रिप्ट, AI वीडियो प्रॉम्प्ट, टाइटल और हैशटैग बनेंगे। इन्हें कॉपी करके अपने पसंदीदा AI टूल में इस्तेमाल करो।</div>
+<label>स्क्रिप्ट</label><div class="output" id="script">यहाँ स्क्रिप्ट दिखाई देगी।</div>
+<button class="secondary" onclick="copyBox('script')">स्क्रिप्ट कॉपी</button>
+<label>AI वीडियो प्रॉम्प्ट</label><div class="output" id="prompt">यहाँ वीडियो प्रॉम्प्ट दिखाई देगा।</div>
+<button class="secondary" onclick="copyBox('prompt')">प्रॉम्प्ट कॉपी</button>
+<label>Title, Description और Hashtags</label><div class="output" id="meta">यहाँ पोस्टिंग पैक दिखाई देगा।</div>
+<button class="secondary" onclick="copyBox('meta')">पोस्टिंग पैक कॉपी</button>
+</section>
+
+<section class="card">
+<h2>3. वीडियो बनाने के लिए टूल</h2>
+<p class="hint">इन वेबसाइटों पर अपने प्रॉम्प्ट से वीडियो बनाने की कोशिश कर सकते हो। Free credits/limits बदल सकते हैं।</p>
+<div class="actions">
+<button onclick="openTool('https://labs.google/fx/tools/flow')">Google Flow</button>
+<button class="secondary" onclick="openTool('https://www.capcut.com/')">CapCut</button>
+<button class="secondary" onclick="openTool('https://www.canva.com/')">Canva</button>
+<button class="secondary" onclick="openTool('https://www.youtube.com/')">YouTube</button>
+</div>
+</section>
+
+<section class="card">
+<h2>4. अगला अपग्रेड</h2>
+<p>इस शुरुआती वर्जन में कंटेंट पैक लोकल टेम्पलेट से बनता है। असली AI मॉडल, वीडियो रेंडरिंग, क्लाउड सेविंग और YouTube पर ऑटो-पब्लिशिंग अभी कनेक्ट नहीं हैं। उन्हें सुरक्षित API/OAuth सेटअप और अलग बैकएंड से जोड़ा जाएगा।</p>
+<div class="notice">वीडियो पब्लिश करने से पहले खुद देखकर अनुमति देना। किसी भी AI टूल में निजी फोटो, पासवर्ड या API key सार्वजनिक रूप से शेयर मत करना।</div>
+</section>
+</main>
+<script>
+function val(id){return document.getElementById(id).value.trim()}
+function makePack(){
+ const topic=val('topic')||'एक मजेदार और रोचक विषय';
+ const lang=val('lang'), platform=val('platform'), duration=val('duration'), style=val('style')||'9:16 vertical, clear visuals, smooth transitions, family-friendly';
+ const isMr=lang==='Marathi';
+ const hook=isMr?`थांबा! ${topic} बद्दल ही गोष्ट पाहा!`:`रुको! ${topic} के बारे में यह जरूर देखो!`;
+ const script=isMr
+ ?`[0-3 सेकंद: Hook]\\n${hook}\\n\\n[3-15 सेकंद: मुख्य भाग]\\n${topic} को आकर्षक, सोप्या भाषेत दाखवा. प्रत्येक दृश्यात एक स्पष्ट मुद्दा ठेवा.\\n\\n[शेवटचे सेकंद]\\nतुम्हाला हा व्हिडिओ कसा वाटला? कमेंट करा आणि फॉलो करा.`
+ :`[0-3 सेकंड: Hook]\\n${hook}\\n\\n[3-15 सेकंड: मुख्य हिस्सा]\\n${topic} को आसान और दिलचस्प तरीके से दिखाओ। हर दृश्य में एक साफ विचार रखो।\\n\\n[अंतिम सेकंड]\\nआपको यह वीडियो कैसा लगा? कमेंट करें और फॉलो करें।`;
+ const prompt=`Create a ${duration} ${platform} video about: ${topic}. Language: ${lang}. Format: vertical 9:16. Style: ${style}. Start with a strong 2-3 second visual hook. Use a clear beginning, engaging middle, and memorable ending. Add readable captions, smooth scene transitions, consistent characters and clean audio. Keep it original, respectful and family-friendly. Do not add fake logos, watermarks or copyrighted music.`;
+ const meta=`TITLE:\\n${topic} | Must Watch 🔥\\n\\nDESCRIPTION:\\n${topic} पर एक छोटा और मजेदार वीडियो। पसंद आए तो Like, Comment और Subscribe/Follow करें।\\n\\nHASHTAGS:\\n#Shorts #Reels #${safeTag(topic)} #Hindi #Marathi #AIVideo`;
+ document.getElementById('script').textContent=script;
+ document.getElementById('prompt').textContent=prompt;
+ document.getElementById('meta').textContent=meta;
+}
+function safeTag(s){return s.replace(/[^a-zA-Z0-9]/g,'')}
+function copyBox(id){const t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(()=>alert('कॉपी हो गया!')).catch(()=>alert('कॉपी नहीं हुआ। टेक्स्ट को दबाकर कॉपी करें।'))}
+function clearAll(){['topic','style'].forEach(x=>document.getElementById(x).value='');['script','prompt','meta'].forEach(x=>document.getElementById(x).textContent='यहाँ कंटेंट दिखाई देगा।')}
+function openTool(url){window.open(url,'_blank','noopener')}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
